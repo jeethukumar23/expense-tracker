@@ -67,8 +67,9 @@ React frontend → REST API (Express) → MongoDB
 
 ## Screenshots
 
-<img width="1917" height="976" alt="image" src="https://github.com/user-attachments/assets/1649a304-e006-4012-afec-08bf13195d46" />
-<img width="1908" height="973" alt="image" src="https://github.com/user-attachments/assets/28b5a7ea-978c-451a-976f-7d0699648bcd" />
+![Expense list](screenshots/list1.png)
+![Expense list with total](screenshots/list2.png)
+![Backend running](screenshots/terminal.png)
 
 ## AI Development Experience (Code0)
 
