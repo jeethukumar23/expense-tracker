@@ -72,25 +72,25 @@ React frontend → REST API (Express) → MongoDB
 
 ## AI Development Experience (Code0)
 
-I used the Code0 VS Code extension (Frigga) during development. Below are the tasks where I used it. Replace these examples with what you actually did.
+I used the Code0 VS Code extension (Frigga) to understand the project and debug a connection problem. I checked every answer against the files and my terminal output before using it.
 
-### Activity 1: Understanding the project structure
-- **What I asked Code0:** [e.g., how the Express routes connect to the Mongoose model]
-- **How it helped:** [e.g., it explained the flow from route to model to database]
-- **What I verified myself:** [e.g., I ran the POST and GET curl commands and checked the saved data]
-- **Outcome:** [e.g., I kept the structure and added comments to the route file]
+### Activity 1: Understanding the routes and the model
+- **What I asked Code0:** Explain what `server/src/routes/expenseRoutes.js` does and how it connects to `Expense.js`, without changing any code.
+- **How it helped:** It listed the three endpoints (GET, POST, DELETE), the Mongoose method each one calls, and how the routes import the model with `require`.
+- **What I verified myself:** I opened both files and checked each endpoint and each model rule against the answer. I also noted that the error handler in `index.js` converts invalid ids into a 400 response, which Code0 did not mention.
+- **Outcome:** I kept the explanation in my notes and used it to describe the request flow above. I did not change any code.
 
 ### Activity 2: Debugging the MongoDB connection
-- **What I asked Code0:** [e.g., why the connection failed with querySrv ECONNREFUSED]
-- **How it helped:** [e.g., it suggested trying the non-SRV connection string]
-- **What I verified myself:** [e.g., I checked that "MongoDB connected" appeared in the terminal]
-- **Outcome:** [e.g., I used the legacy connection string in `.env`]
+- **What I asked Code0:** Why the `querySrv ECONNREFUSED` error happened, and why the legacy connection string fixed it.
+- **How it helped:** It explained that a `mongodb+srv://` string first does a DNS SRV lookup, while a legacy `mongodb://` string lists the server addresses directly, so that lookup is skipped. It suggested the DNS lookup likely failed on my network.
+- **What I verified myself:** My terminal showed "MongoDB connected" after I switched to the legacy string. I did not confirm the DNS cause myself, so I treat it as a likely explanation, not a proven one. I also found that one of Code0's claims about the README was wrong, so I did not use it.
+- **Outcome:** I kept the legacy connection string in `server/.env` and kept the password out of my notes.
 
 ### Activity 3: Input validation
-- **What I asked Code0:** [e.g., how to validate the amount and title in the model]
-- **How it helped:** [e.g., it showed the Mongoose `required` and `min` options]
-- **What I verified myself:** [e.g., I sent an invalid POST request and confirmed the 400 error]
-- **Outcome:** [e.g., I kept the schema rules and checked them in the UI]
+- **What I asked Code0:** How the `title` and `amount` rules in `Expense.js` work.
+- **How it helped:** It listed each rule: `title` is a required string, trimmed, with a maximum of 100 characters, and `amount` is a required number with a minimum of 0. It also explained that a violation produces a `ValidationError`, which the routes return as a 400.
+- **What I verified myself:** I matched each rule to the code in `Expense.js`. I also sent a POST with an empty title and a negative amount, and the server returned a validation error without saving anything.
+- **Outcome:** I kept the schema rules unchanged and used the curl test as evidence that validation works.
 
 ## Known Limitations
 - No user authentication
