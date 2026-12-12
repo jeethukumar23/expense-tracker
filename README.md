@@ -114,6 +114,12 @@ Code0's chat needed an AI provider connected before it would answer. It also ran
 - **What I verified myself:** I compared the rules with the code in `Expense.js`. I also sent a POST with an empty title and a negative amount, and the server returned a validation error.
 - **Outcome:** I kept the schema rules unchanged and used the curl test as evidence that validation works.
 
+### Activity 4: Explaining the React data loading
+- **What I asked Code0:** How the `useEffect` in `App.jsx` loads the expenses, without changing any code.
+- **How it helped:** It explained that the empty dependency array makes the effect run once on the first render, and walked through `loadExpenses` step by step, from the fetch to the state update.
+- **What I verified myself:** I matched its explanation to the `useEffect` and `loadExpenses` code in `App.jsx`. I also checked `main.jsx` and found that `StrictMode` can run the effect twice in development, which Code0 did not mention. I also noticed that `loadExpenses` runs again after add and delete, which it also left out.
+- **Outcome:** I kept the explanation in my notes and changed no code. I added the StrictMode and add/delete points to my understanding of the file.
+
 ## Known Limitations
 - No user authentication
 - No edit feature
